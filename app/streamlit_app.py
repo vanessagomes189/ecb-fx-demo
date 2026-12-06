@@ -8,6 +8,13 @@ import altair as alt
 import pyarrow.parquet as pq
 import streamlit as st
 
+import sys
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+SRC_DIR = ROOT_DIR / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
 from ecb_fx.analytics import compare_against_baseline, filter_by_currency, summarize_series
 
 BACKFILL_DIR = Path("data/backfill")
