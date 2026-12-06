@@ -14,7 +14,7 @@ class FxRatePoint:
 
 
 def summarize_series(points: Sequence[FxRatePoint]) -> dict[str, float | str | int | None]:
-    """Calcula estatísticas básicas de variação e volatilidade para uma série ordenada por data."""
+    """Calculates basic statistics on variation and volatility for a date-ordered series."""
     if not points:
         return {
             "start_date": None,
@@ -67,7 +67,7 @@ def compare_against_baseline(
     current_points: Sequence[FxRatePoint],
     baseline_points: Sequence[FxRatePoint],
 ) -> dict[str, float | str | None]:
-    """Compara a última taxa atual contra a média e o fechamento de uma série base (ex.: novembro)."""
+    """Compares the latest current rate against the average and the closing value of a base series (e.g., November)."""
     current_summary = summarize_series(current_points)
     baseline_summary = summarize_series(baseline_points)
 
@@ -100,7 +100,7 @@ def compare_against_baseline(
 
 
 def filter_by_currency(records: Iterable[Mapping[str, Any]], quote_currency: str) -> list[FxRatePoint]:
-    """Filtra registos tabulares (ex.: vindos de Parquet) para uma moeda específica."""
+    """Filter tabular records (e.g., from Parquet) for a specific currency."""
     target = quote_currency.strip().upper()
     filtered: list[FxRatePoint] = []
     for row in records:
