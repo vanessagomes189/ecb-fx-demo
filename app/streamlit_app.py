@@ -68,15 +68,22 @@ def generate_business_insights(
     target_volatility = stdev(target_rates) if len(target_rates) > 1 else None
     baseline_volatility = stdev(baseline_rates) if len(baseline_rates) > 1 else None
 
-    movement_pct = comparison["pct_vs_baseline_mean"]
+    if baseline_mean == 0:
+        movement_pct = None
+    else:
+        movement_pct = ((target_mean - baseline_mean) / baseline_mean) * 100
 
     if movement_pct is None:
         movement = "Insufficient data to determine currency movement."
     elif movement_pct > 0:
-        movement = f"The euro appreciated against {currency} by {movement_pct:.2f}% compared with the baseline average."
+        movement = (
+            f"The euro appreciated against {currency} by "
+            f"{movement_pct:.2f}% compared with the baseline average."
+        )
     elif movement_pct < 0:
         movement = (
-            f"The euro depreciated against {currency} by {abs(movement_pct):.2f}% compared with the baseline average."
+            f"The euro depreciated against {currency} by "
+            f"{abs(movement_pct):.2f}% compared with the baseline average."
         )
     else:
         movement = f"The EUR/{currency} exchange rate remained stable."
@@ -326,8 +333,9 @@ def main() -> None:
         movement_value,
         delta=movement_delta,
         help=(
-            "Percentage change in the average EUR exchange rate compared with the baseline period. "
-            "Positive values indicate EUR appreciation; negative values indicate depreciation."
+            "Percentage change between the target period average EUR exchange rate "
+            "and the baseline period average rate. Positive values indicate EUR appreciation; "
+            "negative values indicate depreciation."
         ),
     )
     insight_col2.metric(
